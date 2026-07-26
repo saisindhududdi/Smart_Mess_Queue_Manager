@@ -1,0 +1,197 @@
+﻿Diagnose log at 2026-07-26T13:26:11Z
+
+AppPath: C:\Program Files\Git\mingw64\bin\git-credential-manager.exe
+InstallDir: C:\Program Files\Git\mingw64\bin\
+Version: 2.9.0+194ba290ce533465310d50f811684ab180536ae7
+
+------------
+Diagnostic: Environment
+Skipped: False
+Success: True
+Exception: None
+Log:
+OSType: Windows
+OSVersion: 10.0 (build 26200)
+Reading environment variables... OK
+ Variables:
+SESSIONNAME=Console
+ProgramFiles(x86)=C:\Program Files (x86)
+MSYSTEM=MINGW64
+ProgramW6432=C:\Program Files
+EFC_15448_2946480783=1
+EFC_15448_1592913036=1
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 186 Stepping 3, GenuineIntel
+OnlineServices=Online Services
+PROCESSOR_ARCHITECTURE=AMD64
+VSCODE_GIT_ASKPASS_MAIN=c:\Users\saisi\AppData\Roaming\Code\User\globalStorage\vscode.git\askpass\70789581cae28aa7\askpass-main.js
+Path=C:/Program Files/Git/mingw64/libexec/git-core;C:\Program Files\Git\mingw64\bin;C:\Program Files\Git\usr\bin;C:\Users\saisi\bin;c:\Users\saisi\.vscode\extensions\vadimcn.vscode-lldb-1.12.2\bin;C:\windows\system32;C:\windows;C:\windows\System32\Wbem;C:\windows\System32\WindowsPowerShell\v1.0\;C:\windows\System32\OpenSSH\;C:\MinGW\libexec\mingw-get;C:\Program Files\Git\cmd;C:\Users\saisi\AppData\Local\Microsoft\WindowsApps;C:\Users\saisi\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\saisi\AppData\Local\GitHubDesktop\bin
+VSCODE_GIT_IPC_HANDLE=\\.\pipe\vscode-git-86c6519827-sock
+PROCESSOR_REVISION=ba03
+TEMP=C:\Users\saisi\AppData\Local\Temp
+USERPROFILE=C:\Users\saisi
+CommonProgramFiles(x86)=C:\Program Files (x86)\Common Files
+LOGONSERVER=\\SINDHUNAIDU
+TERM=xterm-256color
+USERNAME=saisi
+SystemRoot=C:\windows
+CHROME_CRASHPAD_PIPE_NAME=\\.\pipe\crashpad_17000_ICZJCFDOQNKBPWQQ
+GIT_EXEC_PATH=C:/Program Files/Git/mingw64/libexec/git-core
+PLINK_PROTOCOL=ssh
+VSCODE_A11Y_MODE=0
+EFC_15448_344590478=1
+OneDrive=C:\Users\saisi\OneDrive
+USERDOMAIN_ROAMINGPROFILE=SINDHUNAIDU
+VSCODE_NONCE=f1b85a69-bd56-475d-8420-63c7f436ffef
+CommonProgramFiles=C:\Program Files\Common Files
+ZES_ENABLE_SYSMAN=1
+ProgramData=C:\ProgramData
+platformcode=KV
+CODELLDB_LAUNCH_CONNECT_FILE=c:\Users\saisi\AppData\Roaming\Code\User\workspaceStorage\8edb5e36ae63b9213f112d41967e2ca5\vadimcn.vscode-lldb\rpcaddress.txt
+HOMEPATH=\Users\saisi
+OneDriveConsumer=C:\Users\saisi\OneDrive
+COMPUTERNAME=SINDHUNAIDU
+VSCODE_INJECTION=1
+ALLUSERSPROFILE=C:\ProgramData
+CommonProgramW6432=C:\Program Files\Common Files
+TMP=C:\Users\saisi\AppData\Local\Temp
+EFC_15448_4126798990=1
+DriverData=C:\Windows\System32\Drivers\DriverData
+HOMEDRIVE=C:
+GIT_ASKPASS=c:\Users\saisi\AppData\Roaming\Code\User\globalStorage\vscode.git\askpass\70789581cae28aa7\askpass.sh
+windir=C:\windows
+GIT_TRACE2_PARENT_SID=39239b0a-3e9a-4f5c-b019-f38ae10170e3
+SystemDrive=C:
+NUMBER_OF_PROCESSORS=12
+OS=Windows_NT
+ProgramFiles=C:\Program Files
+ComSpec=C:\windows\system32\cmd.exe
+VSCODE_STABLE=1
+PATHEXT=.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL
+HOME=C:\Users\saisi
+LANG=en_US.UTF-8
+PSModulePath=C:\Users\saisi\OneDrive\Documents\WindowsPowerShell\Modules;C:\Program Files\WindowsPowerShell\Modules;C:\windows\system32\WindowsPowerShell\v1.0\Modules
+TMPDIR=C:\Users\saisi\AppData\Local\Temp
+APPDATA=C:\Users\saisi\AppData\Roaming
+USERDOMAIN=SINDHUNAIDU
+PROCESSOR_LEVEL=6
+LOCALAPPDATA=C:\Users\saisi\AppData\Local
+VSCODE_GIT_ASKPASS_NODE=C:\Users\saisi\AppData\Local\Programs\Microsoft VS Code\Code.exe
+TERM_PROGRAM_VERSION=1.130.0
+RegionCode=APJ
+COLORTERM=truecolor
+PUBLIC=C:\Users\Public
+TERM_PROGRAM=vscode
+VSCODE_GIT_ASKPASS_EXTRA_ARGS=
+
+
+------------
+Diagnostic: File system
+Skipped: False
+Success: True
+Exception: None
+Log:
+Temporary directory is 'C:\Users\saisi\AppData\Local\Temp\'...
+Checking basic file I/O...
+Writing to temporary file 'C:\Users\saisi\AppData\Local\Temp\0bc84bc58655b1fc71eec1c0'... OK
+Reading from temporary file 'C:\Users\saisi\AppData\Local\Temp\0bc84bc58655b1fc71eec1c0'... OK
+Deleting temporary file 'C:\Users\saisi\AppData\Local\Temp\0bc84bc58655b1fc71eec1c0'... OK
+Testing IFileSystem instance...
+UserHomePath: C:\Users\saisi
+UserDataDirectoryPath: C:\Users\saisi\.gcm
+GetCurrentDirectory(): C:\Users\saisi\Downloads\smart_mess_queue_manager (1)
+
+------------
+Diagnostic: Networking
+Skipped: False
+Success: True
+Exception: None
+Log:
+Checking networking and HTTP stack...
+Creating HTTP client... OK
+IsNetworkAvailable: True
+Sending HEAD request to http://example.com... OK
+Sending HEAD request to https://example.com... OK
+Acquiring free TCP port... OK
+Testing local HTTP loopback connections...
+Creating new HTTP listener for http://localhost:56009/... OK
+Waiting for loopback connection... OK
+Writing response... OK
+Waiting for response data... OK
+Loopback connection data OK
+
+------------
+Diagnostic: Git
+Skipped: False
+Success: True
+Exception: None
+Log:
+Getting Git version... OK
+Git version is '2.55.0.windows.3'
+Locating current repository...Git repository at 'C:/Users/saisi/Downloads/smart_mess_queue_manager (1)/.git'
+ OK
+Listing all Git configuration... OK
+Git configuration:
+file:C:/Program Files/Git/etc/gitconfig	diff.astextplain.textconv=astextplain
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.clean=git-lfs clean -- %f
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.smudge=git-lfs smudge -- %f
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.process=git-lfs filter-process
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.required=true
+file:C:/Program Files/Git/etc/gitconfig	http.sslbackend=schannel
+file:C:/Program Files/Git/etc/gitconfig	core.autocrlf=true
+file:C:/Program Files/Git/etc/gitconfig	core.fscache=true
+file:C:/Program Files/Git/etc/gitconfig	core.symlinks=false
+file:C:/Program Files/Git/etc/gitconfig	pull.rebase=false
+file:C:/Program Files/Git/etc/gitconfig	credential.helper=manager
+file:C:/Program Files/Git/etc/gitconfig	credential.https://dev.azure.com.usehttppath=true
+file:C:/Program Files/Git/etc/gitconfig	init.defaultbranch=master
+file:C:/Users/saisi/.gitconfig	filter.lfs.clean=git-lfs clean -- %f
+file:C:/Users/saisi/.gitconfig	filter.lfs.smudge=git-lfs smudge -- %f
+file:C:/Users/saisi/.gitconfig	filter.lfs.process=git-lfs filter-process
+file:C:/Users/saisi/.gitconfig	filter.lfs.required=true
+file:C:/Users/saisi/.gitconfig	user.name=dharanichinthadaa
+file:C:/Users/saisi/.gitconfig	user.email=dharanichinthadaa@gmail.com
+file:C:/Users/saisi/.gitconfig	credential.helper=manager
+file:.git/config	core.repositoryformatversion=0
+file:.git/config	core.filemode=false
+file:.git/config	core.bare=false
+file:.git/config	core.logallrefupdates=true
+file:.git/config	core.symlinks=false
+file:.git/config	core.ignorecase=true
+file:.git/config	remote.origin.url=https://github.com/saisindhuddi/Smart_Mess_Queue_Manager.git
+file:.git/config	remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*
+
+
+------------
+Diagnostic: Credential storage
+Skipped: False
+Success: True
+Exception: None
+Log:
+ICredentialStore instance is of type: CredentialStore
+Writing test credential... OK
+Reading test credential... OK
+Deleting test credential... OK
+
+------------
+Diagnostic: Microsoft authentication (AAD/MSA)
+Skipped: False
+Success: True
+Exception: None
+Log:
+Broker is not enabled.
+Gathering MSAL token cache data... OK
+CacheDirectory: C:\Users\saisi\AppData\Local\.IdentityService
+CacheFileName: msal.cache
+CacheFilePath: C:\Users\saisi\AppData\Local\.IdentityService\msal.cache
+Creating cache helper... OK
+Verifying MSAL token cache persistence... OK
+
+------------
+Diagnostic: GitHub API
+Skipped: False
+Success: True
+Exception: None
+Log:
+Using 'https://github.com/' as API target.
+Querying '/meta' endpoint... OK
+
