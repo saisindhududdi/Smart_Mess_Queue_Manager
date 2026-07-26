@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Mess Queue Manager | B.Tech R23 Mini Project</title>
+  
+  <!-- Google Fonts - Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       LOGIN PORTAL (FIRST PAGE)
+       ========================================================================== -->
+  <div id="login-container">
+    <div class="login-card">
+      <div class="login-logo">
+        <i class="fa-solid fa-utensils"></i>
+      </div>
+      <h1 class="login-title">Smart Mess Queue Manager</h1>
+      <p class="login-subtitle">Student Login Portal • B.Tech Mini Project</p>
+
+      <div id="login-alert" class="alert-message"></div>
+
+      <form id="login-form" autocomplete="off">
+        <div class="form-group">
+          <label for="student-roll">Student Roll Number (User ID)</label>
+          <div class="input-icon-wrapper">
+            <i class="fa-solid fa-id-card left-icon"></i>
+            <input type="text" id="student-roll" placeholder="e.g. 23K91A0501" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="student-password">Password</label>
+          <div class="input-icon-wrapper">
+            <i class="fa-solid fa-lock left-icon"></i>
+            <input type="password" id="student-password" placeholder="Enter Roll Number as Password" required>
+            <i class="fa-solid fa-eye toggle-password" id="toggle-password" title="Show/Hide Password"></i>
+          </div>
+        </div>
+
+        <div class="login-extra">
+          <span><i class="fa-solid fa-circle-info" style="color: var(--primary);"></i> Same Roll No & Password</span>
+          <a href="#" class="forgot-btn" id="forgot-password-btn">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn-primary-gradient">
+          <i class="fa-solid fa-right-to-bracket"></i> Login to Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ==========================================================================
+       MAIN APP DASHBOARD LAYOUT (POST-LOGIN)
+       ========================================================================== -->
+  <div id="app-layout" style="display: none;">
+
+    <!-- FIXED LEFT SIDEBAR NAVIGATION -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-header-icon">
+          <i class="fa-solid fa-utensils"></i>
+        </div>
+        <div class="sidebar-brand">
+          Smart Mess
+          <span>Queue Manager v1.0</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <a href="#" class="nav-item-link active" data-section="dashboard">
+          <i class="fa-solid fa-house"></i> Dashboard
+        </a>
+        <a href="#" class="nav-item-link" data-section="about">
+          <i class="fa-solid fa-circle-info"></i> About Project
+        </a>
+        <a href="#" class="nav-item-link" data-section="features">
+          <i class="fa-solid fa-star"></i> Features
+        </a>
+        <a href="#" class="nav-item-link" data-section="registration">
+          <i class="fa-solid fa-user-graduate"></i> Student Registration
+        </a>
+        <a href="#" class="nav-item-link" data-section="token">
+          <i class="fa-solid fa-ticket"></i> Token Generation
+        </a>
+        <a href="#" class="nav-item-link" data-section="queue">
+          <i class="fa-solid fa-clipboard-list"></i> Queue Management
+        </a>
+        <a href="#" class="nav-item-link" data-section="waiting">
+          <i class="fa-solid fa-clock"></i> Waiting Time
+        </a>
+        <a href="#" class="nav-item-link" data-section="alerts">
+          <i class="fa-solid fa-bell"></i> Alerts
+        </a>
+        <a href="#" class="nav-item-link" data-section="reports">
+          <i class="fa-solid fa-chart-pie"></i> Reports
+        </a>
+        <a href="#" class="nav-item-link" data-section="storage">
+          <i class="fa-solid fa-floppy-disk"></i> File Storage
+        </a>
+        <a href="#" class="nav-item-link" data-section="contact">
+          <i class="fa-solid fa-phone"></i> Contact
+        </a>
+        
+        <a href="#" class="nav-item-link logout-btn logout-btn-trigger">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="main-content">
+      
+      <!-- TOP NAVBAR HEADER -->
+      <header class="top-navbar">
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Sidebar">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="navbar-title" id="current-section-title">
+          🏠 Dashboard
+        </div>
+
+        <div class="header-right">
+          <div class="live-badge">
+            <span class="live-dot"></span> FIFO System Active
+          </div>
+          <div class="user-profile-badge">
+            <div class="user-avatar" id="user-avatar-icon">S</div>
+            <span id="user-profile-display">STUDENT</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE SECTIONS WRAPPER -->
+      <div class="page-container">
+
+        <!-- ==================================================================
+             SECTION 1: DASHBOARD (HOME)
+             ================================================================== -->
+        <section id="section-dashboard" class="page-section active-section">
+          
+          <!-- HERO BANNER -->
+          <div class="hero-banner">
+            <div class="hero-content">
+              <span class="hero-tag"><i class="fa-solid fa-award"></i> B.Tech R23 Mini Project</span>
+              <h2 class="hero-title">Smart Mess Queue Manager</h2>
+              <p class="hero-desc">
+                An intelligent hostel mess management system powered by First-In-First-Out (FIFO) queue data structures, automated token issuance, real-time waiting time calculation, and file-based data persistence.
+              </p>
+              <div class="hero-actions">
+                <button class="btn-hero-light" data-navigate="registration">
+                  <i class="fa-solid fa-play"></i> Get Started
+                </button>
+                <button class="btn-hero-outline" data-navigate="about">
+                  <i class="fa-solid fa-circle-info"></i> Learn More
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- QUICK STATS (INITIAL EMPTY STATE) -->
+          <div class="grid-4">
+            <div class="stat-card">
+              <div class="stat-icon blue"><i class="fa-solid fa-users"></i></div>
+              <div class="stat-info">
+                <h4>Current Queue Size</h4>
+                <div class="stat-value" id="stat-queue-size">0</div>
+                <div class="stat-empty-hint">Waiting for tokens...</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon orange"><i class="fa-solid fa-stopwatch"></i></div>
+              <div class="stat-info">
+                <h4>Est. Waiting Time</h4>
+                <div class="stat-value" id="stat-est-wait">0 mins</div>
+                <div class="stat-empty-hint">Calculated dynamically</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+              <div class="stat-info">
+                <h4>Served Students</h4>
+                <div class="stat-value" id="stat-served-count">0</div>
+                <div class="stat-empty-hint">FIFO dequeued count</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon purple"><i class="fa-solid fa-server"></i></div>
+              <div class="stat-info">
+                <h4>System Status</h4>
+                <div class="stat-value" style="font-size: 1.2rem; color: #10b981;">ONLINE</div>
+                <div class="stat-empty-hint">Python File Storage Ready</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- WORKFLOW DIAGRAM PLACEHOLDER -->
+          <div class="workflow-box">
+            <h3 style="color: var(--primary-dark); font-size: 1.2rem; font-weight: 700;">
+              <i class="fa-solid fa-diagram-project"></i> Mess Queue Workflow Architecture
+            </h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Demonstrating FIFO Data Structure Execution Flow</p>
+            <div class="workflow-steps">
+              <div class="workflow-step">
+                <i class="fa-solid fa-user-plus"></i>
+                <h5>1. Registration</h5>
+                <p style="font-size: 0.75rem; color: var(--text-muted);">Student details entered</p>
+              </div>
+              <i class="fa-solid fa-arrow-right workflow-arrow"></i>
+              <div class="workflow-step">
+                <i class="fa-solid fa-ticket"></i>
+                <h5>2. Token Issue</h5>
+                <p style="font-size: 0.75rem; color: var(--text-muted);">Auto T001 ID generated</p>
+              </div>
+              <i class="fa-solid fa-arrow-right workflow-arrow"></i>
+              <div class="workflow-step">
+                <i class="fa-solid fa-layer-group"></i>
+                <h5>3. FIFO Enqueue</h5>
+                <p style="font-size: 0.75rem; color: var(--text-muted);">Added to queue tail</p>
+              </div>
+              <i class="fa-solid fa-arrow-right workflow-arrow"></i>
+              <div class="workflow-step">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <h5>4. Wait Calc</h5>
+                <p style="font-size: 0.75rem; color: var(--text-muted);">Pos x 5m prediction</p>
+              </div>
+              <i class="fa-solid fa-arrow-right workflow-arrow"></i>
+              <div class="workflow-step">
+                <i class="fa-solid fa-circle-check"></i>
+                <h5>5. FIFO Dequeue</h5>
+                <p style="font-size: 0.75rem; color: var(--text-muted);">Served & logged to file</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT OVERVIEW & ADVANTAGES GRID -->
+          <div class="grid-2">
+            <div class="card-box">
+              <div class="card-icon-box"><i class="fa-solid fa-bullseye"></i></div>
+              <h3 class="card-box-title">Project Objectives</h3>
+              <p class="card-box-desc">
+                To eliminate chaotic overcrowding and long waiting hours in student hostel mess dining halls by enforcing systematic FIFO queueing, automated token issuance, real-time wait estimates, and structured record keeping.
+              </p>
+            </div>
+            <div class="card-box">
+              <div class="card-icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+              <h3 class="card-box-title">Key Advantages</h3>
+              <p class="card-box-desc">
+                Reduces food waste, improves dining hall discipline, provides clear digital queue visibility to students, and maintains audit-ready log records formatted for Python file processing (.txt & .csv).
+              </p>
+            </div>
+          </div>
+
+          <!-- MANDATORY TECHNOLOGIES USED SECTION -->
+          <div class="tech-used-wrapper">
+            <div class="tech-header">
+              <h3 class="tech-title"><i class="fa-solid fa-code"></i> Technologies Used</h3>
+              <p class="tech-subtitle">Core Stack & Algorithms powering Smart Mess Queue Manager</p>
+            </div>
+            <div class="tech-grid" id="tech-grid-dashboard"></div>
+          </div>
+        </section>
+
+
+        <!-- ==================================================================
+             SECTION 2: ABOUT PROJECT
+             ================================================================== -->
+        <section id="section-about" class="page-section">
+          <div class="section-header">
+            <h2 class="section-title"><i class="fa-solid fa-circle-info"></i> About Project</h2>
+            <p class="section-subtitle">Comprehensive Overview of the Smart Mess Queue Management System</p>
+          </div>
+
+          <div class="card-box" style="margin-bottom: 1.5rem;">
+            <h3 class="card-box-title"><i class="fa-solid fa-file-contract"></i> Project Description</h3>
+            <p class="card-box-desc" style="font-size: 0.95rem; line-height: 1.7;">
+              The <strong>Smart Mess Queue Manager</strong> is a software solution designed for B.Tech R23 Mini Project evaluation. It modernizes traditional manual hostel mess management by introducing an automated First-In-First-Out (FIFO) queue framework, instant token generation, waiting time prediction algorithms, and simple file storage persistence (.txt / .csv).
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <div class="card-box">
+              <h3 class="card-box-title" style="color: var(--accent-danger);"><i class="fa-solid fa-triangle-exclamation"></i> Problem Statement</h3>
+              <p class="card-box-desc">
+                Hostel mess halls frequently experience peak-hour rush, unstructured crowding, unorganized queue jumping, food distribution delays, and lack of real-time wait estimation for hungry students.
+              </p>
+            </div>
+
+            <div class="card-box">
+              <h3 class="card-box-title" style="color: var(--accent-success);"><i class="fa-solid fa-circle-check"></i> Project Scope</h3>
+              <p class="card-box-desc">
+                Encompasses student enrollment, dynamic hostel/block assignment, automatic sequential token allocation (T001, T002...), real-time queue position tracking, alert notifications, and downloadable analytical reports.
+              </p>
+            </div>
+          </div>
+
+          <div class="card-box" style="margin-bottom: 2rem;">
+            <h3 class="card-box-title"><i class="fa-solid fa-rocket"></i> Future Enhancements</h3>
+            <ul style="margin-left: 1.25rem; font-size: 0.9rem; color: var(--text-muted); line-height: 1.8;">
+              <li>Biometric fingerprint & QR Code attendance scanner at mess entrance.</li>
+              <li>IoT-enabled digital queue display board hardware integration inside mess hall.</li>
+              <li>Full Python Flask / Django REST API backend integration with SQL databases.</li>
+            </ul>
+          </div>
+
+          <!-- MANDATORY TECHNOLOGIES USED SECTION -->
+          <div class="tech-used-wrapper">
+            <div class="tech-header">
+              <h3 class="tech-title"><i class="fa-solid fa-code"></i> Technologies Used</h3>
+              <p class="tech-subtitle">Core Stack & Algorithms powering Smart Mess Queue Manager</p>
+            </div>
+            <div class="tech-grid" id="tech-grid-about"></div>
+          </div>
+        </section>
+
+
+        <!-- ==================================================================
+             SECTION 3: FEATURES
+             ================================================================== -->
+        <section id="section-features" class="page-section">
+          <div class="section-header">
+            <h2 class="section-title"><i class="fa-solid fa-star"></i> System Features</h2>
+            <p class="section-subtitle">Explore key functionalities designed for real-world hostel mess administration</p>
+          </div>
+
+          <div class="grid-3">
+            <div class="card-box">
+              <div class="card-icon-box"><i class="fa-solid fa-user-graduate"></i></div>
+              <h3 class="card-box-title">Student Registration</h3>
+              <p class="card-box-desc">Structured student intake form with dynamic hostel block and floor mapping.</p>
+            </div>
+
+            <div class="card-box">
+              <div class="card-icon-box"><i class="fa-solid fa-ticket"></i></div>
+              <h3 class="card-box-title">Token Generation</h3>
+              <p class="card-box-desc">Automatic sequential token IDs (T001, T002...) with printable receipts.</p>
+            </div>
+
+            <div class="card-box">
+              <div class="card-icon-box"><i class="fa-solid fa-layer-group"></i></div>
+              <h3 class="card-box-title">Queue Management</h3>
+              <p class="card-box-desc">Strict First-In-First-Out (FIFO) queue state engine with real-time serving capability.</p>
+            </div>
+
+            <div class="card-box">
+              <div class="card-icon-box"><i class="fa-solid fa-stopwatch"></i></div>
+              <h3 class="card-box-title">Waiting Time Prediction</h3>
+              <p class="card-box-desc">Algorithmic wait calculation based on current queue length and meal serving velocity.</p>
+            </div>
+
+            <div class="card-box">
+              <div class="card-icon-box"><i class="fa-solid fa-desktop"></i></div>
+              <h3 class="card-box-title">Queue Monitoring</h3>
+              <p class="card-box-desc">Live status dashboard tracking active tokens, queue size, and served history.</p>
+            </div>
+
+            <div class="card-box">
+              <div class="card-icon-box"><i class="fa-solid fa-chart-line"></i></div>
+              <h3 class="card-box-title">Analytics Reports</h3>
+              <p class="card-box-desc">Detailed analytics dashboard with one-click CSV report exporting.</p>
+            </div>
+
+            <div class="card-box">
+              <div class="card-icon-box"><i class="fa-solid fa-floppy-disk"></i></div>
+              <h3 class="card-box-title">File Storage</h3>
+              <p class="card-box-desc">Simulated Python file handling displaying .txt and .csv raw records.</p>
+            </div>
+
+            <div class="card-box">
+              <div class="card-icon-box"><i class="fa-solid fa-bell"></i></div>
+              <h3 class="card-box-title">Alert Notification</h3>
+              <p class="card-box-desc">Simulated SMS and system notifications alerting students when food is ready.</p>
+            </div>
+
+            <div class="card-box">
+              <div class="card-icon-box"><i class="fa-solid fa-mobile-screen"></i></div>
+              <h3 class="card-box-title">Responsive Dashboard</h3>
+              <p class="card-box-desc">Glassmorphism UI fully optimized for desktop, tablet, and smartphone screens.</p>
+            </div>
+          </div>
+
+          <!-- MANDATORY TECHNOLOGIES USED SECTION -->
+          <div class="tech-used-wrapper">
+            <div class="tech-header">
+              <h3 class="tech-title"><i class="fa-solid fa-code"></i> Technologies Used</h3>
+              <p class="tech-subtitle">Core Stack & Algorithms powering Smart Mess Queue Manager</p>
+            </div>
+            <div class="tech-grid" id="tech-grid-features"></div>
+          </div>
+        </section>
+
+
+        <!-- ==================================================================
+             SECTION 4: STUDENT REGISTRATION
+             ================================================================== -->
+        <section id="section-registration" class="page-section">
+          <div class="section-header">
+            <h2 class="section-title"><i class="fa-solid fa-user-graduate"></i> Student Registration Form</h2>
+            <p class="section-subtitle">Register new student details for mess queue token issuance</p>
+          </div>
+
+          <div class="glass-panel form-card" style="padding: 2rem;">
+            <form id="registration-form" autocomplete="off">
+              <div class="form-grid">
+                
+                <div class="form-group">
+                  <label for="reg-name">Student Full Name *</label>
+                  <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-user left-icon"></i>
+                    <input type="text" id="reg-name" placeholder="Enter student full name" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="reg-roll">Roll Number *</label>
+                  <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-id-badge left-icon"></i>
+                    <input type="text" id="reg-roll" placeholder="e.g. 23K91A0501" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="reg-hostel">Hostel Name *</label>
+                  <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-building-user left-icon"></i>
+                    <select id="reg-hostel" required>
+                      <option value="">Select Hostel</option>
+                      <option value="KIEW Hostel">KIEW Hostel</option>
+                      <option value="KIET Boys Hostel">KIET Boys Hostel</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="reg-block-floor">Block / Floor *</label>
+                  <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-layer-group left-icon"></i>
+                    <select id="reg-block-floor" required>
+                      <option value="">Select Hostel First</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="reg-room">Room Number *</label>
+                  <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-door-closed left-icon"></i>
+                    <input type="text" id="reg-room" placeholder="e.g. 302" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="reg-meal">Meal Type *</label>
+                  <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-utensils left-icon"></i>
+                    <select id="reg-meal" required>
+                      <option value="">Select Meal Type</option>
+                      <option value="Breakfast">Breakfast</option>
+                      <option value="Lunch">Lunch</option>
+                      <option value="Dinner">Dinner</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group" style="grid-column: 1 / -1;">
+                  <label for="reg-mobile">Mobile Number *</label>
+                  <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-phone left-icon"></i>
+                    <input type="tel" id="reg-mobile" placeholder="Enter 10-digit mobile number" required pattern="[0-9]{10}">
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-primary-gradient" style="width: auto;">
+                  <i class="fa-solid fa-user-plus"></i> Register Student
+                </button>
+                <button type="reset" class="btn-secondary-custom">
+                  <i class="fa-solid fa-rotate-left"></i> Reset Form
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- MANDATORY TECHNOLOGIES USED SECTION -->
+          <div class="tech-used-wrapper">
+            <div class="tech-header">
+              <h3 class="tech-title"><i class="fa-solid fa-code"></i> Technologies Used</h3>
+              <p class="tech-subtitle">Core Stack & Algorithms powering Smart Mess Queue Manager</p>
+            </div>
+            <div class="tech-grid" id="tech-grid-registration"></div>
+          </div>
+        </section>
+
+
+        <!-- ==================================================================
+             SECTION 5: TOKEN GENERATION
+             ================================================================== -->
+        <section id="section-token" class="page-section">
+          <div class="section-header">
+            <h2 class="section-title"><i class="fa-solid fa-ticket"></i> Token Generation System</h2>
+            <p class="section-subtitle">Automatic sequential token generation (T001, T002...) with FIFO queue positioning</p>
+          </div>
+
+          <div class="glass-panel form-card" style="padding: 2rem;">
+            <form id="token-form">
+              <div class="form-grid">
+                
+                <div class="form-group">
+                  <label for="token-student-name">Student Name *</label>
+                  <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-user left-icon"></i>
+                    <input type="text" id="token-student-name" placeholder="Enter registered student name" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="token-student-roll">Roll Number *</label>
+                  <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-id-badge left-icon"></i>
+                    <input type="text" id="token-student-roll" placeholder="Enter roll number" required>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-primary-gradient" style="width: auto;">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Token
+                </button>
+              </div>
+            </form>
+
+            <!-- GENERATED TOKEN DISPLAY BOX -->
+            <div class="token-display-box" id="token-display-box">
+              <div id="token-print-area">
+                <span class="hero-tag" style="background: var(--primary); color: white;">SMART MESS QUEUE TOKEN</span>
+                <div class="token-badge" id="disp-token-id">T001</div>
+                
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1rem 0; text-align: left; background: white; padding: 1rem; border-radius: 12px;">
+                  <div><strong>Student Name:</strong> <span id="disp-student-name">-</span></div>
+                  <div><strong>Roll Number:</strong> <span id="disp-roll-no">-</span></div>
+                  <div><strong>Queue Position:</strong> <span id="disp-queue-pos" style="color: var(--primary); font-weight: 700;">#1</span></div>
+                  <div><strong>Est. Wait Time:</strong> <span id="disp-est-wait" style="color: var(--accent-warning); font-weight: 700;">5 Mins</span></div>
+                </div>
+              </div>
+
+              <button type="button" class="btn-primary-gradient" id="btn-print-token" style="width: auto;">
+                <i class="fa-solid fa-print"></i> Print Token Receipt
+              </button>
+            </div>
+          </div>
+
+          <!-- MANDATORY TECHNOLOGIES USED SECTION -->
+          <div class="tech-used-wrapper">
+            <div class="tech-header">
+              <h3 class="tech-title"><i class="fa-solid fa-code"></i> Technologies Used</h3>
+              <p class="tech-subtitle">Core Stack & Algorithms powering Smart Mess Queue Manager</p>
+            </div>
+            <div class="tech-grid" id="tech-grid-token"></div>
+          </div>
+        </section>
+
+
+        <!-- ==================================================================
+             SECTION 6: QUEUE MANAGEMENT
+             ================================================================== -->
+        <section id="section-queue" class="page-section">
+          <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end;">
+            <div>
+              <h2 class="section-title"><i class="fa-solid fa-clipboard-list"></i> FIFO Queue Management</h2>
+              <p class="section-subtitle">Real-time queue monitoring and First-In-First-Out dining hall dispatch</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+              <button class="btn-primary-gradient" id="btn-serve-student" style="width: auto; padding: 0.6rem 1.2rem; font-size: 0.85rem;">
+                <i class="fa-solid fa-utensils"></i> Serve Student (Dequeue)
+              </button>
+              <button class="btn-secondary-custom" id="btn-add-queue-modal" style="padding: 0.6rem 1rem; font-size: 0.85rem;">
+                <i class="fa-solid fa-plus"></i> Add Student
+              </button>
+              <button class="btn-secondary-custom" id="btn-refresh-queue" style="padding: 0.6rem 1rem; font-size: 0.85rem;">
+                <i class="fa-solid fa-rotate"></i> Refresh
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Token Number</th>
+                  <th>Student Name</th>
+                  <th>Roll Number</th>
+                  <th>Queue Position</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="queue-table-body">
+                <!-- Dynamically populated via JS FIFO engine -->
+              </tbody>
+            </table>
+            
+            <div class="empty-table-msg" id="queue-empty-msg">
+              <i class="fa-solid fa-inbox"></i>
+              <h4>Queue is Currently Empty</h4>
+              <p style="font-size: 0.85rem;">No active tokens generated. Use Token Generation to add students to the FIFO queue.</p>
+            </div>
+          </div>
+
+          <!-- MANDATORY TECHNOLOGIES USED SECTION -->
+          <div class="tech-used-wrapper">
+            <div class="tech-header">
+              <h3 class="tech-title"><i class="fa-solid fa-code"></i> Technologies Used</h3>
+              <p class="tech-subtitle">Core Stack & Algorithms powering Smart Mess Queue Manager</p>
+            </div>
+            <div class="tech-grid" id="tech-grid-queue"></div>
+          </div>
+        </section>
+
+
+        <!-- ==================================================================
+             SECTION 7: WAITING TIME
+             ================================================================== -->
+        <section id="section-waiting" class="page-section">
+          <div class="section-header">
+            <h2 class="section-title"><i class="fa-solid fa-stopwatch"></i> Waiting Time Analytics</h2>
+            <p class="section-subtitle">Calculated waiting time predictions and dining hall peak hour distribution</p>
+          </div>
+
+          <div class="grid-4">
+            <div class="stat-card">
+              <div class="stat-icon blue"><i class="fa-solid fa-users"></i></div>
+              <div class="stat-info">
+                <h4>Current Queue Size</h4>
+                <div class="stat-value" id="wt-current-queue">0</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon orange"><i class="fa-solid fa-clock"></i></div>
+              <div class="stat-info">
+                <h4>Est. Waiting Time</h4>
+                <div class="stat-value" id="wt-est-wait">0 mins</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon green"><i class="fa-solid fa-calculator"></i></div>
+              <div class="stat-info">
+                <h4>Avg. Wait Per Student</h4>
+                <div class="stat-value" id="wt-avg-wait">5 mins</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon purple"><i class="fa-solid fa-fire"></i></div>
+              <div class="stat-info">
+                <h4>Peak Hour Status</h4>
+                <div class="stat-value" style="font-size: 1.1rem; color: var(--accent-warning);">MODERATE</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CHART CANVAS PLACEHOLDER -->
+          <div class="card-box" style="margin-bottom: 2rem;">
+            <h3 class="card-box-title" style="margin-bottom: 1rem;">
+              <i class="fa-solid fa-chart-column"></i> Daily Peak Hour Meal Wait Trends (Minutes)
+            </h3>
+            <canvas id="waiting-chart-canvas" height="240"></canvas>
+          </div>
+
+          <!-- MANDATORY TECHNOLOGIES USED SECTION -->
+          <div class="tech-used-wrapper">
+            <div class="tech-header">
+              <h3 class="tech-title"><i class="fa-solid fa-code"></i> Technologies Used</h3>
+              <p class="tech-subtitle">Core Stack & Algorithms powering Smart Mess Queue Manager</p>
+            </div>
+            <div class="tech-grid" id="tech-grid-waiting"></div>
+          </div>
+        </section>
+
+
+        <!-- ==================================================================
+             SECTION 8: ALERTS
+             ================================================================== -->
+        <section id="section-alerts" class="page-section">
+          <div class="section-header">
+            <h2 class="section-title"><i class="fa-solid fa-bell"></i> Alert Notifications</h2>
+            <p class="section-subtitle">Real-time automated alerts for students and mess counter staff</p>
+          </div>
+
+          <div style="max-width: 800px;">
+            <div class="alert-card-item">
+              <i class="fa-solid fa-ticket alert-card-icon"></i>
+              <div class="alert-card-content" style="flex: 1;">
+                <h5>Token Ready Notification</h5>
+                <p>Triggers visual and sound alerts when a student's token reaches #1 position at the serving counter.</p>
+              </div>
+              <button class="btn-secondary-custom trigger-sim-alert" data-alert-type="token" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Test Alert</button>
+            </div>
+
+            <div class="alert-card-item">
+              <i class="fa-solid fa-rotate alert-card-icon"></i>
+              <div class="alert-card-content" style="flex: 1;">
+                <h5>Queue Position Update</h5>
+                <p>Broadcasts live position movement notifications across all active dashboard screens.</p>
+              </div>
+              <button class="btn-secondary-custom trigger-sim-alert" data-alert-type="queue" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Test Alert</button>
+            </div>
+
+            <div class="alert-card-item">
+              <i class="fa-solid fa-bowl-food alert-card-icon"></i>
+              <div class="alert-card-content" style="flex: 1;">
+                <h5>Meal Session Status</h5>
+                <p>Notifies students when Breakfast, Lunch, or Dinner counters are officially opened.</p>
+              </div>
+              <button class="btn-secondary-custom trigger-sim-alert" data-alert-type="meal" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Test Alert</button>
+            </div>
+
+            <div class="alert-card-item">
+              <i class="fa-solid fa-comment-sms alert-card-icon"></i>
+              <div class="alert-card-content" style="flex: 1;">
+                <h5>SMS Alert Simulation</h5>
+                <p>Simulates SMS text messaging to student mobile numbers when wait time drops below 3 minutes.</p>
+              </div>
+              <button class="btn-secondary-custom trigger-sim-alert" data-alert-type="sms" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Simulate SMS</button>
+            </div>
+          </div>
+
+          <!-- MANDATORY TECHNOLOGIES USED SECTION -->
+          <div class="tech-used-wrapper">
+            <div class="tech-header">
+              <h3 class="tech-title"><i class="fa-solid fa-code"></i> Technologies Used</h3>
+              <p class="tech-subtitle">Core Stack & Algorithms powering Smart Mess Queue Manager</p>
+            </div>
+            <div class="tech-grid" id="tech-grid-alerts"></div>
+          </div>
+        </section>
+
+
+        <!-- ==================================================================
+             SECTION 9: REPORTS
+             ================================================================== -->
+        <section id="section-reports" class="page-section">
+          <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end;">
+            <div>
+              <h2 class="section-title"><i class="fa-solid fa-chart-pie"></i> Reports & Analytics</h2>
+              <p class="section-subtitle">Generate and download mess queue performance summaries</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+              <button class="btn-primary-gradient" id="btn-generate-report" style="width: auto; padding: 0.6rem 1.2rem; font-size: 0.85rem;">
+                <i class="fa-solid fa-arrows-rotate"></i> Generate Report
+              </button>
+              <button class="btn-secondary-custom" id="btn-download-report" style="padding: 0.6rem 1.2rem; font-size: 0.85rem;">
+                <i class="fa-solid fa-download"></i> Download CSV Report
+              </button>
+            </div>
+          </div>
+
+          <div class="grid-4">
+            <div class="stat-card">
+              <div class="stat-icon blue"><i class="fa-solid fa-user-graduate"></i></div>
+              <div class="stat-info">
+                <h4>Today's Registered</h4>
+                <div class="stat-value" id="rpt-total-students">0</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+              <div class="stat-info">
+                <h4>Served Students</h4>
+                <div class="stat-value" id="rpt-served-students">0</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon orange"><i class="fa-solid fa-clock"></i></div>
+              <div class="stat-info">
+                <h4>Pending Queue</h4>
+                <div class="stat-value" id="rpt-pending-students">0</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon purple"><i class="fa-solid fa-stopwatch"></i></div>
+              <div class="stat-info">
+                <h4>Avg. Wait Time</h4>
+                <div class="stat-value" id="rpt-avg-wait">0 mins</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MANDATORY TECHNOLOGIES USED SECTION -->
+          <div class="tech-used-wrapper">
+            <div class="tech-header">
+              <h3 class="tech-title"><i class="fa-solid fa-code"></i> Technologies Used</h3>
+              <p class="tech-subtitle">Core Stack & Algorithms powering Smart Mess Queue Manager</p>
+            </div>
+            <div class="tech-grid" id="tech-grid-reports"></div>
+          </div>
+        </section>
+
+
+        <!-- ==================================================================
+             SECTION 10: FILE STORAGE
+             ================================================================== -->
+        <section id="section-storage" class="page-section">
+          <div class="section-header">
+            <h2 class="section-title"><i class="fa-solid fa-floppy-disk"></i> File Storage Dashboard</h2>
+            <p class="section-subtitle">Simulated Python File Handling (.txt & .csv simple storage structures)</p>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <h4 style="margin-bottom: 0.5rem; color: var(--primary-dark);"><i class="fa-solid fa-file-csv"></i> student_records.csv</h4>
+              <div class="file-card-preview" id="file-preview-student">
+                # student_records.csv (Empty Storage File)
+                Name,Roll_Number,Hostel,Block_Floor,Room,Meal,Mobile,Timestamp
+              </div>
+            </div>
+
+            <div>
+              <h4 style="margin-bottom: 0.5rem; color: var(--primary-dark);"><i class="fa-solid fa-file-lines"></i> token_records.txt</h4>
+              <div class="file-card-preview" id="file-preview-token">
+                # token_records.txt (Empty Token Log File)
+                [TOKEN_ID] | [ROLL_NO] | [STATUS] | [TIMESTAMP]
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.5rem;">
+            <h4 style="margin-bottom: 0.5rem; color: var(--primary-dark);"><i class="fa-solid fa-code"></i> queue_history.json (FIFO Data Model)</h4>
+            <div class="file-card-preview" id="file-preview-queue">
+              {
+                "data_structure": "Queue (FIFO)",
+                "algorithm": "First-In-First-Out Queue Manager",
+                "current_queue_size": 0,
+                "total_served_today": 0,
+                "queue_items": []
+              }
+            </div>
+          </div>
+
+          <!-- MANDATORY TECHNOLOGIES USED SECTION -->
+          <div class="tech-used-wrapper">
+            <div class="tech-header">
+              <h3 class="tech-title"><i class="fa-solid fa-code"></i> Technologies Used</h3>
+              <p class="tech-subtitle">Core Stack & Algorithms powering Smart Mess Queue Manager</p>
+            </div>
+            <div class="tech-grid" id="tech-grid-storage"></div>
+          </div>
+        </section>
+
+
+        <!-- ==================================================================
+             SECTION 11: CONTACT
+             ================================================================== -->
+        <section id="section-contact" class="page-section">
+          <div class="section-header">
+            <h2 class="section-title"><i class="fa-solid fa-phone"></i> Contact & Project Details</h2>
+            <p class="section-subtitle">Project guide, team information, and feedback portal</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="glass-panel" style="padding: 1.75rem;">
+              <h3 style="color: var(--primary-dark); font-size: 1.15rem; margin-bottom: 1rem;">
+                <i class="fa-solid fa-user-tie"></i> Editable Guide & Team Details
+              </h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+                (Left blank for project presentation customization)
+              </p>
+
+              <div class="form-group">
+                <label>Project Guide Name</label>
+                <input type="text" class="custom-input" placeholder="e.g. Dr. / Prof. Guide Name" style="padding-left: 1rem;">
+              </div>
+
+              <div class="form-group">
+                <label>Department</label>
+                <input type="text" class="custom-input" placeholder="e.g. Department of Computer Science & Engineering" style="padding-left: 1rem;">
+              </div>
+
+              <div class="form-group">
+                <label>Project Team Members</label>
+                <textarea class="custom-input" rows="3" placeholder="Enter student team member names and roll numbers..." style="padding-left: 1rem; resize: vertical;"></textarea>
+              </div>
+            </div>
+
+            <div class="glass-panel" style="padding: 1.75rem;">
+              <h3 style="color: var(--primary-dark); font-size: 1.15rem; margin-bottom: 1rem;">
+                <i class="fa-solid fa-paper-plane"></i> Send Feedback / Inquiries
+              </h3>
+
+              <form onsubmit="event.preventDefault(); alert('Feedback message sent successfully!'); this.reset();">
+                <div class="form-group">
+                  <label>Your Name</label>
+                  <input type="text" class="custom-input" placeholder="Enter your name" style="padding-left: 1rem;" required>
+                </div>
+
+                <div class="form-group">
+                  <label>Email Address</label>
+                  <input type="email" class="custom-input" placeholder="Enter email address" style="padding-left: 1rem;" required>
+                </div>
+
+                <div class="form-group">
+                  <label>Message</label>
+                  <textarea class="custom-input" rows="3" placeholder="Type your message here..." style="padding-left: 1rem; resize: vertical;" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary-gradient" style="width: auto;">
+                  <i class="fa-solid fa-paper-plane"></i> Submit Form
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- MANDATORY TECHNOLOGIES USED SECTION -->
+          <div class="tech-used-wrapper">
+            <div class="tech-header">
+              <h3 class="tech-title"><i class="fa-solid fa-code"></i> Technologies Used</h3>
+              <p class="tech-subtitle">Core Stack & Algorithms powering Smart Mess Queue Manager</p>
+            </div>
+            <div class="tech-grid" id="tech-grid-contact"></div>
+          </div>
+        </section>
+
+      </div> <!-- /page-container -->
+
+      <!-- FOOTER -->
+      <footer class="main-footer">
+        <div class="footer-container">
+          <div>
+            <div class="footer-brand">
+              <i class="fa-solid fa-utensils"></i> Smart Mess Queue Manager
+            </div>
+            <p class="footer-desc">
+              B.Tech R23 Mini Project presentation software. Designed for hostel mess administration, automated FIFO queue management, and simple file storage records.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h5>Quick Navigation</h5>
+            <ul class="footer-links">
+              <li><a href="#" onclick="switchSection('dashboard')">Dashboard</a></li>
+              <li><a href="#" onclick="switchSection('registration')">Student Registration</a></li>
+              <li><a href="#" onclick="switchSection('token')">Token Generation</a></li>
+              <li><a href="#" onclick="switchSection('queue')">Queue Management</a></li>
+              <li><a href="#" onclick="switchSection('storage')">File Storage</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h5>Project Info</h5>
+            <ul class="footer-links">
+              <li><a href="#">B.Tech R23 Mini Project</a></li>
+              <li><a href="#">Data Structure: Queue (FIFO)</a></li>
+              <li><a href="#">Storage: .txt / .csv File Handling</a></li>
+              <li><a href="#">Environment: VS Code & Web Browser</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          © 2026 Smart Mess Queue Manager • All Rights Reserved • B.Tech R23 Mini Project Presentation
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+
+  <!-- ==========================================================================
+       POPULATE MANDATORY TECHNOLOGIES USED CARDS (15 CORE ITEMS)
+       ========================================================================== -->
+  <script>
+    const techItems = [
+      { label: "Programming Language", val: "Python", icon: "fa-brands fa-python" },
+      { label: "Frontend", val: "HTML5", icon: "fa-brands fa-html5" },
+      { label: "Styling", val: "CSS3", icon: "fa-brands fa-css3-alt" },
+      { label: "Scripting", val: "JavaScript", icon: "fa-brands fa-js" },
+      { label: "Framework", val: "Bootstrap 5", icon: "fa-brands fa-bootstrap" },
+      { label: "Data Structure", val: "Queue (FIFO)", icon: "fa-solid fa-layer-group" },
+      { label: "File Handling", val: "Python File Handling", icon: "fa-solid fa-file-code" },
+      { label: "Database", val: "Simple File Storage (.txt/.csv)", icon: "fa-solid fa-database" },
+      { label: "Algorithm", val: "Queue Management Algorithm", icon: "fa-solid fa-gears" },
+      { label: "System", val: "Token Generation System", icon: "fa-solid fa-ticket" },
+      { label: "Calculation", val: "Waiting Time Calculation", icon: "fa-solid fa-clock-rotate-left" },
+      { label: "Design", val: "Responsive Web Design", icon: "fa-solid fa-mobile-screen-button" },
+      { label: "Icons", val: "Font Awesome Icons", icon: "fa-solid fa-icons" },
+      { label: "Typography", val: "Google Fonts (Poppins)", icon: "fa-solid fa-font" },
+      { label: "IDE", val: "Visual Studio Code", icon: "fa-solid fa-code" }
+    ];
+
+    function renderTechGrids() {
+      const containerIds = [
+        'tech-grid-dashboard',
+        'tech-grid-about',
+        'tech-grid-features',
+        'tech-grid-registration',
+        'tech-grid-token',
+        'tech-grid-queue',
+        'tech-grid-waiting',
+        'tech-grid-alerts',
+        'tech-grid-reports',
+        'tech-grid-storage',
+        'tech-grid-contact'
+      ];
+
+      const htmlContent = techItems.map(item => `
+        <div class="tech-card">
+          <div class="tech-card-icon">
+            <i class="${item.icon}"></i>
+          </div>
+          <div class="tech-card-info">
+            <span class="tech-card-label">${item.label}</span>
+            <span class="tech-card-val">${item.val}</span>
+          </div>
+        </div>
+      `).join('');
+
+      containerIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = htmlContent;
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', renderTechGrids);
+  </script>
+
+  <!-- App Main Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
